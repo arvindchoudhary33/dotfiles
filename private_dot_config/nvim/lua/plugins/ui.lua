@@ -17,7 +17,9 @@ return {
     event = "VeryLazy",
     opts = {
       options = {
-        theme = "xcodium",
+        theme = function()
+          return vim.g.colors_name == "night-light" and "night-light" or "xcodium"
+        end,
         section_separators = { left = "", right = "" },
       },
     },

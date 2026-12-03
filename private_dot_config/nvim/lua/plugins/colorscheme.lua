@@ -10,6 +10,16 @@ return {
 		end,
 	},
 	{
+		dir = vim.fn.expand("~/projects/night-light.nvim"),
+		cond = vim.fn.isdirectory(vim.fn.expand("~/projects/night-light.nvim")) == 1,
+		name = "night-light",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("night-light").setup()
+		end,
+	},
+	{
 		"ellisonleao/gruvbox.nvim",
 		lazy = false,
 		priority = 999,
