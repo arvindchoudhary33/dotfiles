@@ -15,6 +15,11 @@ style_user = "fg:#fe8019 bold"
 format = "🧸 [$user]($style) "
 show_always = true
 
+[directory]
+style = "fg:#b8bb26 bold"
+format = "in [$path]($style) "
+truncation_length = 3
+
 [git_branch]
 symbol = " "
 style = "fg:#fabd2f"
