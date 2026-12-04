@@ -26,12 +26,12 @@ vim.keymap.set("n", "<leader>tt", function()
 		local xcodium = require("xcodium")
 		local current_opts = require("xcodium.config").options
 		xcodium.load(vim.tbl_extend("force", current_opts, { transparent = transparency_enabled }))
-	elseif colorscheme == "night-light" then
+	elseif vim.startswith(colorscheme, "night-light") then
 		local night_light = require("night-light")
 		night_light.setup(
 			vim.tbl_extend("force", require("night-light.config").options, { transparent = transparency_enabled })
 		)
-		vim.cmd.colorscheme("night-light")
+		vim.cmd.colorscheme(colorscheme)
 	elseif vim.startswith(colorscheme, "solarized-osaka") then
 		local osaka = require("solarized-osaka")
 		osaka.setup(vim.tbl_extend("force", osaka.config or {}, { transparent = transparency_enabled }))

@@ -18,7 +18,8 @@ return {
     opts = {
       options = {
         theme = function()
-          return vim.g.colors_name == "night-light" and "night-light" or "xcodium"
+          local name = vim.g.colors_name or ""
+          return vim.startswith(name, "night-light") and name or "xcodium"
         end,
         section_separators = { left = "", right = "" },
       },
