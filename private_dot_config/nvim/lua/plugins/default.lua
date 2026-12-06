@@ -2,7 +2,7 @@ return {
 	{
 		"LazyVim/LazyVim",
 		opts = {
-			colorscheme = "night-light-soft",
+			colorscheme = "night-light-dark",
 		},
 	},
 

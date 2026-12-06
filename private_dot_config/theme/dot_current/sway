@@ -1,10 +1,10 @@
-set $color_bg      #282828
-set $color_fg      #ebdbb2
-set $color_overlay #504945
-set $color_muted   #928374
-set $color_love    #fb4934
-set $color_foam    #b8bb26
-set $color_iris    #fe8019
+set $color_bg      #111213
+set $color_fg      #d0d0d0
+set $color_overlay #3a3b3d
+set $color_muted   #9a9ca1
+set $color_love    #ff7b72
+set $color_foam    #56d4dd
+set $color_iris    #7a96ff
 
 client.focused          $color_iris    $color_bg $color_fg   $color_foam    $color_iris
 client.unfocused        $color_overlay $color_bg $color_muted $color_overlay $color_overlay
