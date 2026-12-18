@@ -2,51 +2,163 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 10px;
-    font-weight: normal;
+    font-size: 15px;
+    font-weight: 500;
     border: none;
     border-radius: 0;
     padding: 0;
     margin: 0;
+    min-height: 0;
+    text-shadow: none;
+    box-shadow: none;
 }
 
 window#waybar {
-    background-color: @bg;
+    background: transparent;
     color: @fg;
 }
 
-#workspaces {
-    padding-left: 4px;
+tooltip {
+    background: @bg;
+    border: 2px solid @overlay;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 2px 4px;
+}
+
+#left,
+#center,
+#right {
+    background: @bg;
+    border: 2px solid @overlay;
+    border-radius: 12px;
+    padding: 0 6px;
 }
 
 #workspaces button {
-    padding: 0 8px;
-    color: @muted;
+    padding: 0 9px;
+    margin: 4px 1px;
+    color: @fg;
     background: transparent;
+    border-radius: 8px;
 }
 
-#workspaces button.focused {
+#workspaces button.empty {
+    color: @muted;
+}
+
+#workspaces button:hover {
+    background: @overlay;
     color: @fg;
-    background-color: @overlay;
+}
+
+#workspaces button.focused,
+#workspaces button.visible {
+    background: @iris;
+    color: @bg;
+    font-weight: bold;
 }
 
 #workspaces button.urgent {
-    color: @love;
+    background: @love;
+    color: @bg;
+}
+
+#mode {
+    margin: 4px 4px 4px 6px;
+    padding: 0 10px;
+    background: @love;
+    color: @bg;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
 #clock {
+    padding: 0 12px;
     color: @fg;
 }
 
-#memory {
-    color: @iris;
+#custom-tools,
+#idle_inhibitor,
+#custom-night,
+#custom-dnd,
+#memory,
+#network,
+#bluetooth,
+#custom-mic,
+#pulseaudio,
+#battery {
+    padding: 0 10px;
 }
 
-#network {
+#custom-mic {
     color: @foam;
 }
 
-#network.disconnected {
+#custom-mic.bluetooth {
+    color: @iris;
+}
+
+#custom-mic.inuse {
+    background: @overlay;
+    border-radius: 8px;
+}
+
+#custom-mic.muted,
+#custom-mic.none {
+    color: @love;
+}
+
+#custom-tools,
+#idle_inhibitor,
+#custom-night,
+#custom-dnd {
+    color: @muted;
+}
+
+#custom-tools:hover,
+#idle_inhibitor:hover,
+#custom-night:hover,
+#custom-dnd:hover {
+    color: @fg;
+}
+
+#idle_inhibitor.activated,
+#custom-night.on,
+#custom-dnd.on {
+    color: @gold;
+}
+
+#memory {
+    color: @rose;
+}
+
+#memory.warning {
+    color: @iris;
+}
+
+#memory.critical {
+    color: @love;
+}
+
+#network {
+    color: @iris;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @muted;
+}
+
+#bluetooth {
+    color: @foam;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
     color: @muted;
 }
 
@@ -62,19 +174,20 @@ window#waybar {
     color: @foam;
 }
 
-#battery.charging {
-    color: @gold;
+#battery.warning:not(.charging) {
+    color: @iris;
 }
 
-#battery.low:not(.charging) {
+#battery.critical:not(.charging) {
     color: @love;
+    animation: blink 1s linear infinite;
 }
 
-#clock,
-#memory,
-#network,
-#pulseaudio,
-#battery {
-    padding: 0 8px;
-    border-left: 1px solid @overlay;
+@keyframes blink {
+    to { opacity: 0.4; }
 }
+
+.calendar-months { color: @gold; }
+.calendar-weekdays { color: @iris; }
+.calendar-weeks { color: @muted; }
+.calendar-today { color: @love; }

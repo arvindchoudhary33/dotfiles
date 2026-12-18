@@ -1,47 +1,176 @@
 {
   "layer": "top",
-  "position": "top",
-  "height": 24,
-  "modules-left": ["sway/workspaces"],
-  "modules-center": ["clock"],
-  "modules-right": ["memory", "network", "pulseaudio", "battery"],
+  "position": "bottom",
+  "height": 34,
+  "margin-top": 0,
+  "margin-bottom": 2,
+  "margin-left": 4,
+  "margin-right": 4,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": ["group/left"],
+  "modules-center": ["group/center"],
+  "modules-right": ["group/right"],
+
+  "group/left": {
+    "orientation": "horizontal",
+    "modules": ["sway/workspaces", "sway/mode"]
+  },
+
+  "group/center": {
+    "orientation": "horizontal",
+    "modules": ["clock"]
+  },
+
+  "group/right": {
+    "orientation": "horizontal",
+    "modules": ["group/tools", "memory", "network", "bluetooth", "custom/mic", "pulseaudio", "battery"]
+  },
+
+  "group/tools": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "tool"
+    },
+    "modules": ["custom/tools", "idle_inhibitor", "custom/night", "custom/dnd"]
+  },
+
+  "custom/tools": {
+    "format": "󰒓",
+    "tooltip": false
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Caffeine on — screen will not sleep",
+    "tooltip-format-deactivated": "Caffeine off — click to keep screen awake"
+  },
+
+  "custom/night": {
+    "exec": "~/.config/waybar/scripts/night.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "on-click": "~/.local/bin/toggle-night-mode; pkill -RTMIN+9 -x waybar"
+  },
+
+  "custom/dnd": {
+    "exec": "~/.config/waybar/scripts/dnd.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 10,
+    "on-click": "dunstctl set-paused toggle; pkill -RTMIN+10 -x waybar"
+  },
 
   "sway/workspaces": {
     "format": "{name}",
-    "disable-scroll": true,
+    "disable-scroll": false,
     "all-outputs": false,
     "persistent-workspaces": {
-      "1": [], "2": [], "3": [], "4": [], "5": [],
-      "6": [], "7": [], "8": [], "9": [], "10": []
+      "1": ["eDP-1"], "2": ["eDP-1"], "3": ["eDP-1"], "4": ["eDP-1"], "5": ["eDP-1"],
+      "6": ["DP-1"], "7": ["DP-1"], "8": ["DP-1"], "9": ["DP-1"], "10": ["DP-1"]
     }
   },
 
-  "clock": {
-    "interval": 5,
-    "format": "󰅐 {:%H:%M}",
-    "format-alt": "󰅐 {:%H:%M  %d %b}",
+  "sway/mode": {
+    "format": "󰌌 {}",
     "tooltip": false
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "󰃭  {0:%a, %d %b}    󰅐  {0:%H:%M}",
+    "format-alt": "󰃭  {0:%A, %d %B %Y}    󰅐  {0:%H:%M:%S}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "first-day-of-week": 1,
+      "format": {
+        "months": "<b>{}</b>",
+        "weeks": "<b>W{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today": "<b><u>{}</u></b>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-click-middle": "shift_reset",
+      "on-scroll-up": "shift_down",
+      "on-scroll-down": "shift_up"
+    }
   },
 
   "memory": {
     "interval": 5,
-    "format": "󰍛 {percentage}%",
-    "tooltip": false
+    "format": "󰍛 {used:0.1f}G",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "tooltip-format": "RAM  {used:0.1f} / {total:0.1f} GiB  ({percentage}%)\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+    "on-click": "kitty --class waybar-popup -e btop"
   },
 
   "network": {
-    "interval": 10,
-    "format-wifi": "󰖩 {essid}",
-    "format-disconnected": "󰤭 disconnected",
-    "format-ethernet": "󰈀 {ifname}",
-    "tooltip": false
+    "interval": 5,
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "format-disabled": "󰤮",
+    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "Connected to {essid}\nSignal {signalStrength}%  ·  {frequency} GHz\n{ifname}  ·  {ipaddr}/{cidr}  ·  gw {gwaddr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}\nclick: networks · right: settings · middle: nmtui",
+    "tooltip-format-ethernet": "Wired connection\n{ifname}  ·  {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Not connected\nclick: networks",
+    "tooltip-format-disabled": "Wi-Fi is off\nclick: networks",
+    "on-click": "~/.config/waybar/scripts/wifi-menu.py",
+    "on-click-right": "nm-connection-editor",
+    "on-click-middle": "kitty --class waybar-popup -e nmtui"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth on — no device connected\n{controller_alias}\nclick: devices & fixes · right: blueman · middle: power",
+    "tooltip-format-off": "Bluetooth off\nmiddle-click: turn on",
+    "tooltip-format-disabled": "Bluetooth is disabled",
+    "tooltip-format-connected": "Bluetooth on — {num_connections} connected\n{device_enumerate}\nclick: devices & fixes · right: blueman · middle: power",
+    "tooltip-format-enumerate-connected": "󰂱 {device_alias}",
+    "on-click": "~/.config/waybar/scripts/bt-menu.py",
+    "on-click-right": "blueman-manager",
+    "on-click-middle": "bluetoothctl power $(bluetoothctl show | grep -q 'Powered: yes' && echo off || echo on)"
   },
 
   "pulseaudio": {
-    "format": "󰕾 {volume}%",
+    "format": "{icon} {volume}%",
     "format-muted": "󰝟 muted",
-    "on-click": "pavucontrol",
-    "tooltip": false
+    "format-bluetooth": "󰂰 {volume}%",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "tooltip-format": "{desc}",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+
+  "custom/mic": {
+    "exec": "~/.config/waybar/scripts/mic.py",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 11,
+    "on-click": "~/.config/waybar/scripts/mic-menu.py",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; pkill -RTMIN+11 -x waybar",
+    "on-click-right": "pavucontrol --tab=4"
   },
 
   "battery": {
@@ -50,13 +179,14 @@
     "interval": 30,
     "full-at": 98,
     "states": {
-      "low": 20
+      "warning": 30,
+      "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-charging": "⚡ {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
     "format-full": "󰁹 full",
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "format-low": "󰂃 {capacity}%",
-    "tooltip": false
+    "tooltip-format": "{timeTo}\n{power:.1f} W draw"
   }
 }
