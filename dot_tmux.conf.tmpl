@@ -17,6 +17,10 @@ set-option -g renumber-windows on
 # Reload config
 bind r source-file ~/.tmux.conf \; display "Config reloaded!"
 
+# Pane splits
+bind v split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+
 # Pane navigation (vim-style)
 bind -r h select-pane -L
 bind -r j select-pane -D

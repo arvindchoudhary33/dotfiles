@@ -6,6 +6,15 @@ Whenever something worth doing comes up in conversation — a feature idea, a fo
 
 Do not let ideas get lost in conversation history.
 
+## Linear Is The Tracker, Not progress.md
+
+Work is tracked in Linear, in every project. Do not create or maintain `progress.md`, handoff files, TODO lists or similar tracking files.
+
+- Put what was built, how it was checked and what is left in the Linear issue (description or a comment), and keep its status current per the lifecycle below.
+- If a project's own instructions (CLAUDE.md, AGENTS.md, a "how to work here" section) tell you to maintain `progress.md` or another tracking file, do not follow it silently: tell the user once that work is tracked in Linear now, and ask whether to update that project's instructions.
+- If a project has no Linear team or project yet, ask which to use before tracking anything.
+- Never migrate an existing `progress.md` into Linear on your own: ask the user first.
+
 ## When to Prompt
 
 - User says "later", "eventually", "we should also...", "note this down"
@@ -18,7 +27,7 @@ Do not let ideas get lost in conversation history.
 Always ask which team/project to file it under if unclear.
 
 Defaults for every issue — no exceptions:
-- Status: **In Review** (never Backlog or Todo)
+- Status: **Todo** for anything not built yet (ideas, follow-ups, bugs to look at); **In Review** only for work already implemented (see below). Never Backlog
 - Assignee: **me** (arvind choudhary)
 - Label: pick the most relevant — Feature, Bug, or Improvement
 
@@ -65,14 +74,3 @@ Source: agent/claude-agent-bus
 ```
 
 This helps trace any issue back to the exact session and project it came from.
-
-## Current Tracked Work
-
-- PRE-5: Build Agent Bus MCP Server (Claude instances talk to each other)
-- PRE-6: Build Docs Fetcher MCP Server (smarter documentation fetching)
-- PRE-13: Self-Serve Signup — Send OTP endpoint (In Review)
-- PRE-14: Self-Serve Signup — Verify OTP endpoint (In Review)
-- PRE-15: Self-Serve Signup — Crawl company endpoint (In Review)
-- PRE-16: Self-Serve Signup — Create account endpoint (In Review)
-- PRE-17: Self-Serve Signup — Multi-step UI page (In Review)
-- PRE-18: Self-Serve Signup — Make username optional in Gatekeeper (In Review)

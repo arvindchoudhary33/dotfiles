@@ -3,7 +3,8 @@
 ## Core Philosophy
 
 - Stability, simplicity, robustness, scalability, and long-term maintainability over everything
-- When making technical decisions, do not weigh development cost heavily — prefer quality
+- Development cost is unlimited — never weigh effort, time, or implementation size in a technical decision
+- Always recommend the best possible solution for the problem, thinking long term, even if it is the larger or harder one
 - No over-engineering, but never cut corners on correctness or reliability
 - Write code that is easy to delete and replace, not just easy to write
 

@@ -25,6 +25,8 @@ Always place notes into the most appropriate existing directory. Never default t
 | `nameless/` | `#nameless` | Nameless project (QR identity sharing app) — setup, architecture, decisions |
 | `SaaS/` | `#saas` | Running a SaaS: billing, pricing, payments, credits, merchant of record |
 | `Vivad/` | `#vivad` | Vivad AI project (Indian litigation hearing-prep AI) — architecture, decisions, domain concepts |
+| `heycapy/` | `#heycapy` | HeyCapy (self-hosted bucket organizer) — sync engine, architecture, decisions, known gaps |
+| `buildbananas/` | `#buildbananas` | buildbananas (keyboard-driven multi-agent workflow on Claude + Linear): architecture, decisions |
 
 > If none of the above fit, create a new directory and add it to this table.
 

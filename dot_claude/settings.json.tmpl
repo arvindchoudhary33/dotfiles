@@ -1,5 +1,4 @@
 {
-  "theme": "dark",
   "model": "sonnet",
   "hooks": {
     "SessionStart": [
@@ -9,6 +8,27 @@
           {
             "type": "command",
             "command": "bash '{{ .chezmoi.homeDir }}/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/watermelon/projects/buildbananas/.venv/bin/python -m buildbananas.session_hooks start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/watermelon/projects/buildbananas/.venv/bin/python -m buildbananas.session_hooks stop",
             "timeout": 10
           }
         ]
@@ -34,6 +54,7 @@
   "effortLevel": "medium",
   "askUserQuestionTimeout": "60s",
   "tui": "fullscreen",
+  "theme": "dark",
   "editorMode": "vim",
   "mcpServers": {
     "agent-bus": {

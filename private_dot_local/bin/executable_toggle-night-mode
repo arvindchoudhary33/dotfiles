@@ -1,16 +1,40 @@
 #!/usr/bin/env bash
+# Night mode toggle. Works in both sessions: Sway/Wayland uses gammastep's
+# wayland backend, Window Maker/X11 uses its randr backend.
+#
+# Runs gammastep resident (equal day/night temps) rather than one-shot: wlroots
+# reverts the gamma ramp when the gamma-control client disconnects, so one-shot
+# mode does nothing lasting on Wayland.
 
 STATE_FILE=/tmp/night-mode-on
+TEMP=3500
 
-if [[ -f "$STATE_FILE" ]]; then
-    pkill -x gammastep 2>/dev/null
-    sleep 0.1
-    DISPLAY=:1 xrandr --output eDP-1 --gamma 1:1:1 2>/dev/null
-    rm "$STATE_FILE"
-    notify-send -u low "Night Mode" "Off"
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    METHOD=wayland
 else
-    pkill -x gammastep 2>/dev/null
-    DISPLAY=:1 gammastep -O 3500 &
+    METHOD=randr
+    export DISPLAY="${DISPLAY:-:0}"
+fi
+
+# notify-send blocks forever when no notification daemon is running.
+notify() {
+    command -v notify-send >/dev/null 2>&1 || return 0
+    ( timeout 1 notify-send "$@" >/dev/null 2>&1 || true ) &
+}
+
+pkill -x gammastep 2>/dev/null
+
+if [ -f "$STATE_FILE" ]; then
+    rm -f "$STATE_FILE"
+    gammastep -m "$METHOD" -x >/dev/null 2>&1 || true
+    notify -u low -h string:x-canonical-private-synchronous:night-mode \
+        "Night Mode" "Off"
+else
+    # -l 0:0 is required by continuous mode but irrelevant when day and night
+    # temperatures are equal; -r skips the fade.
+    setsid gammastep -m "$METHOD" -l 0:0 -t "$TEMP:$TEMP" -r \
+        >/dev/null 2>&1 < /dev/null &
     touch "$STATE_FILE"
-    notify-send -u low "Night Mode" "On — 3500K"
+    notify -u low -h string:x-canonical-private-synchronous:night-mode \
+        "Night Mode" "On — ${TEMP}K"
 fi

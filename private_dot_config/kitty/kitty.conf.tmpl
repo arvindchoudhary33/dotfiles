@@ -6,6 +6,11 @@ window_padding_width 10
 confirm_os_window_close 0
 wheel_scroll_multiplier 1.0
 wheel_scroll_min_lines 1
+# Kill inertial/momentum scrolling (default 0.96 = almost no friction,
+# so it keeps gliding after you lift your fingers). Needs a kitty restart.
+momentum_scroll 0
+# Scroll speed for high-precision (touchpad) input.
+touch_scroll_multiplier 1.0
 dynamic_background_opacity yes
 allow_remote_control yes
 
@@ -35,13 +40,13 @@ map cmd+9 goto_tab 9
 map cmd+0 goto_tab 10
 {{- end }}
 
-# Minimal tab bar: no boxes, just the index, active tab bold
+# Minimal tab bar: no boxes, just "1 name", active tab bold
 tab_bar_edge bottom
 tab_bar_style separator
 tab_separator "  "
 tab_bar_margin_width 8
 tab_bar_margin_height 4 0
-tab_title_template "{index}"
+tab_title_template "{index} {title}"
 active_tab_font_style bold
 inactive_tab_font_style normal
 
@@ -53,6 +58,6 @@ map ctrl+shift+t toggle_background_opacity
 
 # Theme colors (managed by apply-theme)
 # BEGIN_KITTY_THEME
-# Rosé Pine
+# Night Light Dark
 include current-theme.conf
 # END_KITTY_THEME
