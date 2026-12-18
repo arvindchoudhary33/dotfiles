@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+has_window() {
+    swaymsg -t get_tree | jq -e '.. | objects | select(.app_id? == "dropterm")' >/dev/null
+}
+
+if ! has_window; then
+    setsid kitty --class dropterm >/dev/null 2>&1 &
+    for _ in $(seq 30); do
+        sleep 0.1
+        has_window && break
+    done
+fi
+
+swaymsg '[app_id="dropterm"] scratchpad show, resize set 1912 560, move position 4 4' >/dev/null

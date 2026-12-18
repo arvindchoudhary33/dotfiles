@@ -1,0 +1,8 @@
+profile docked {
+	output * enable mode preferred position 0,0
+	output eDP-1 enable position 0,1080
+}
+
+profile laptop {
+	output eDP-1 enable position 0,0
+}

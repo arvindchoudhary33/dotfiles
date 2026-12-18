@@ -21,10 +21,10 @@ for_window [app_id="waybar-popup"] floating enable, resize set 900 600, move pos
 for_window [app_id="blueman-manager"] floating enable, resize set 520 460, move position center
 for_window [app_id="nm-connection-editor"] floating enable, resize set 520 460, move position center
 for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 760 520, move position center
+for_window [app_id="dropterm"] floating enable, move scratchpad
 
-# Monitor layout: external monitor on top, laptop below
-output DP-1 position 0 0
-output eDP-1 position 0 1080
+# Monitor layout is managed by kanshi (~/.config/kanshi/config)
+exec kanshi
 
 # Workspace assignments
 workspace 1 output eDP-1
@@ -53,6 +53,7 @@ exec kitty --single-instance
 exec nm-applet --indicator
 exec blueman-applet
 exec vicinae server
+exec wl-paste --watch cliphist store
 exec_always pkill swaybg; swaybg -i "{{ .chezmoi.homeDir }}/Pictures/Wallapers/starwars_3.jpeg" -m fill
 
 exec_always pkill -x swayidle; swayidle -w \
@@ -78,6 +79,13 @@ bindsym $mod+n exec ~/.local/bin/toggle-night-mode
 
 bindsym $mod+Return exec kitty --single-instance
 bindsym $mod+space exec vicinae toggle
+bindsym $mod+y exec ~/.config/waybar/scripts/stream-menu.py
+bindsym Mod4+v exec ~/.config/waybar/scripts/clip-menu.py
+bindsym Mod4+r exec ~/.config/waybar/scripts/capture-menu.py
+bindsym Mod4+Escape exec ~/.config/waybar/scripts/power-menu.py
+bindsym Mod4+t exec ~/.config/waybar/scripts/theme-menu.py
+bindsym $mod+grave exec ~/.local/bin/dropdown-terminal
+bindsym Mod4+slash exec ~/.config/waybar/scripts/keys-menu.py
 bindsym $mod+Shift+q kill
 # Screenshots
 bindsym Mod4+s       exec {{ .chezmoi.homeDir }}/.local/bin/screenshot
