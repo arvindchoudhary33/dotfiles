@@ -360,22 +360,22 @@
 # THEME:START
 
 [urgency_low]
-    background = "#3c3836"
-    foreground = "#928374"
-    frame_color = "#504945"
+    background = "#2a273f"
+    foreground = "#6e6a86"
+    frame_color = "#393552"
     timeout = 4
 
 [urgency_normal]
-    background = "#3c3836"
-    foreground = "#ebdbb2"
-    frame_color = "#504945"
+    background = "#2a273f"
+    foreground = "#e0def4"
+    frame_color = "#393552"
     timeout = 6
     override_pause_level = 30
 
 [urgency_critical]
-    background = "#3c3836"
-    foreground = "#fb4934"
-    frame_color = "#fb4934"
+    background = "#2a273f"
+    foreground = "#eb6f92"
+    frame_color = "#eb6f92"
     timeout = 0
     override_pause_level = 60
 
