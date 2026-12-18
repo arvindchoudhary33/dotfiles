@@ -17,6 +17,10 @@ for_window [app_id="google-chrome"] inhibit_idle fullscreen
 for_window [class="google-chrome"] inhibit_idle fullscreen
 for_window [app_id="mpv"] inhibit_idle visible
 for_window [app_id="satty"] floating enable, resize set 1200 800
+for_window [app_id="waybar-popup"] floating enable, resize set 900 600, move position center
+for_window [app_id="blueman-manager"] floating enable, resize set 520 460, move position center
+for_window [app_id="nm-connection-editor"] floating enable, resize set 520 460, move position center
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 760 520, move position center
 
 # Monitor layout: external monitor on top, laptop below
 output DP-1 position 0 0
@@ -48,11 +52,12 @@ exec_always pkill -x dunst; dunst &
 exec kitty --single-instance
 exec nm-applet --indicator
 exec blueman-applet
+exec vicinae server
 exec_always pkill swaybg; swaybg -i "{{ .chezmoi.homeDir }}/Pictures/Wallapers/starwars_3.jpeg" -m fill
 
 exec_always pkill -x swayidle; swayidle -w \
-    timeout 1200 'swaylock -f -c 000000' \
-    timeout 1500 'swaymsg "output * power off"' \
+    timeout 300 'swaylock -f -c 000000' \
+    timeout 420 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock -f -c 000000'
 
@@ -72,7 +77,7 @@ bindsym $mod+x exec ~/.local/bin/lock-screen
 bindsym $mod+n exec ~/.local/bin/toggle-night-mode
 
 bindsym $mod+Return exec kitty --single-instance
-bindsym $mod+space exec rofi -show drun
+bindsym $mod+space exec vicinae toggle
 bindsym $mod+Shift+q kill
 # Screenshots
 bindsym Mod4+s       exec {{ .chezmoi.homeDir }}/.local/bin/screenshot
