@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "linux" -}}
+{{ if eq .chezmoi.osRelease.id "arch" -}}
+#!/bin/bash
+# Install everything in packages/arch-pacman.txt (official repos) and
+# packages/arch-aur.txt (AUR, via yay). Only installs what is missing.
+# Runs before dotfiles are written, and again whenever either list changes.
+# pacman list hash: {{ include "packages/arch-pacman.txt" | sha256sum }}
+# aur list hash: {{ include "packages/arch-aur.txt" | sha256sum }}
+set -euo pipefail
+
+sudo pacman -S --needed - < "{{ .chezmoi.sourceDir }}/packages/arch-pacman.txt"
+
+if ! command -v yay >/dev/null 2>&1; then
+    echo "yay is not installed: install it (https://github.com/Jguer/yay), then run 'chezmoi apply' again" >&2
+    exit 1
+fi
+xargs -a "{{ .chezmoi.sourceDir }}/packages/arch-aur.txt" -o -r yay -S --needed
+{{ end -}}
+{{ end -}}

@@ -1,5 +1,7 @@
 # Repo-only files (not written to $HOME)
 Brewfile
+packages
+**/__pycache__
 
 {{- if ne .chezmoi.os "linux" }}
 .bashrc
