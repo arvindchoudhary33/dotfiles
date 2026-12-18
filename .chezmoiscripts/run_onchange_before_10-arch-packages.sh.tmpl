@@ -1,19 +1,31 @@
 {{ if eq .chezmoi.os "linux" -}}
 {{ if eq .chezmoi.osRelease.id "arch" -}}
 #!/bin/bash
-# Install everything in packages/arch-pacman.txt (official repos) and
-# packages/arch-aur.txt (AUR, via yay). Only installs what is missing.
+# Install the packages in packages/arch-pacman.txt (official repos) and
+# packages/arch-aur.txt (AUR, via yay) that are not installed yet.
+# Never upgrades anything already installed (a partial upgrade is unsupported
+# on Arch): run 'sudo pacman -Syu' yourself for that.
 # Runs before dotfiles are written, and again whenever either list changes.
 # pacman list hash: {{ include "packages/arch-pacman.txt" | sha256sum }}
 # aur list hash: {{ include "packages/arch-aur.txt" | sha256sum }}
 set -euo pipefail
 
-sudo pacman -S --needed - < "{{ .chezmoi.sourceDir }}/packages/arch-pacman.txt"
+missing() {
+    comm -23 <(sort -u "$1") <(pacman -Qq | sort)
+}
 
-if ! command -v yay >/dev/null 2>&1; then
-    echo "yay is not installed: install it (https://github.com/Jguer/yay), then run 'chezmoi apply' again" >&2
-    exit 1
+repo_missing=$(missing "{{ .chezmoi.sourceDir }}/packages/arch-pacman.txt")
+if [ -n "$repo_missing" ]; then
+    printf '%s\n' "$repo_missing" | sudo pacman -S --needed -
 fi
-xargs -a "{{ .chezmoi.sourceDir }}/packages/arch-aur.txt" -o -r yay -S --needed
+
+aur_missing=$(missing "{{ .chezmoi.sourceDir }}/packages/arch-aur.txt")
+if [ -n "$aur_missing" ]; then
+    if ! command -v yay >/dev/null 2>&1; then
+        echo "yay is not installed: install it (https://github.com/Jguer/yay), then run 'chezmoi apply' again" >&2
+        exit 1
+    fi
+    printf '%s\n' "$aur_missing" | xargs -o yay -S --needed
+fi
 {{ end -}}
 {{ end -}}
