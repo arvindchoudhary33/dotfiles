@@ -25,7 +25,7 @@
 
   "group/right": {
     "orientation": "horizontal",
-    "modules": ["group/tools", "memory", "network", "bluetooth", "custom/mic", "pulseaudio", "battery"]
+    "modules": ["group/tools", "custom/rec", "memory", "network", "bluetooth", "custom/mic", "pulseaudio", "battery"]
   },
 
   "group/tools": {
@@ -171,6 +171,14 @@
     "on-click": "~/.config/waybar/scripts/mic-menu.py",
     "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; pkill -RTMIN+11 -x waybar",
     "on-click-right": "pavucontrol --tab=4"
+  },
+
+  "custom/rec": {
+    "exec": "~/.config/waybar/scripts/rec.sh",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 12,
+    "on-click": "pkill -INT -x wf-recorder"
   },
 
   "battery": {
