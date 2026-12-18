@@ -58,8 +58,9 @@ iwd
 jq
 jre21-openjdk
 jre25-openjdk
-kdeconnect
+kanshi
 kde-gtk-config
+kdeconnect
 keepassxc
 kitty
 kvantum
@@ -81,10 +82,11 @@ malcontent
 minicom
 mousepad
 mpd
+mpv
 ncmpcpp
 neovim
-networkmanager
 network-manager-applet
+networkmanager
 nmap
 noto-fonts-emoji
 nvme-cli
@@ -123,6 +125,8 @@ showtime
 signal-desktop
 simple-scan
 slurp
+snap-pac
+snapper
 snapshot
 sof-firmware
 stalonetray
@@ -152,6 +156,7 @@ volumeicon
 vulkan-radeon
 waybar
 wev
+wf-recorder
 wget
 windowmaker
 wireplumber
