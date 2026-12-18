@@ -32,6 +32,13 @@ x-scheme-handler/about=librewolf.desktop
 x-scheme-handler/unknown=librewolf.desktop
 inode/directory=thunar.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+video/mp4=mpv.desktop
+video/x-matroska=mpv.desktop
+video/webm=mpv.desktop
+video/quicktime=mpv.desktop
+video/x-msvideo=mpv.desktop
+video/mpeg=mpv.desktop
+video/ogg=mpv.desktop
 
 [Added Associations]
 image/png=imv.desktop;feh.desktop;
