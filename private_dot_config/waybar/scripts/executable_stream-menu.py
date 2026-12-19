@@ -7,7 +7,6 @@ SITES = {
     "󰗃  YouTube": "https://www.youtube.com",
     "󰝆  Netflix": "https://www.netflix.com",
     "󰟴  Hotstar": "https://www.hotstar.com",
-    "󰠩  Prime Video": "https://www.primevideo.com",
     "󰍬  Google Meet": "https://meet.google.com",
 }
 HINT = "Sharing with audio: Present → A tab → tick 'Share tab audio' if offered"
