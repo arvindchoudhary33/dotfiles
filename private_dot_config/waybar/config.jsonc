@@ -140,14 +140,13 @@
     "format-off": "󰂲",
     "format-disabled": "󰂲",
     "format-connected": "󰂱",
-    "tooltip-format": "Bluetooth on — no device connected\n{controller_alias}\nclick: devices & fixes · right: blueman · middle: power",
-    "tooltip-format-off": "Bluetooth off\nmiddle-click: turn on",
-    "tooltip-format-disabled": "Bluetooth is disabled",
-    "tooltip-format-connected": "Bluetooth on — {num_connections} connected\n{device_enumerate}\nclick: devices & fixes · right: blueman · middle: power",
+    "tooltip-format": "Bluetooth on — no device connected\n{controller_alias}\nclick: devices, scan & fixes · right: blueman",
+    "tooltip-format-off": "Bluetooth off\nclick: turn on",
+    "tooltip-format-disabled": "Bluetooth adapter blocked or missing\nclick: recover",
+    "tooltip-format-connected": "Bluetooth on — {num_connections} connected\n{device_enumerate}\nclick: devices, scan & fixes · right: blueman",
     "tooltip-format-enumerate-connected": "󰂱 {device_alias}",
     "on-click": "~/.config/waybar/scripts/bt-menu.py",
-    "on-click-right": "blueman-manager",
-    "on-click-middle": "bluetoothctl power $(bluetoothctl show | grep -q 'Powered: yes' && echo off || echo on)"
+    "on-click-right": "blueman-manager"
   },
 
   "pulseaudio": {
@@ -158,8 +157,9 @@
       "default": ["󰕿", "󰖀", "󰕾"]
     },
     "scroll-step": 5,
-    "tooltip-format": "{desc}",
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc}\nclick: switch output · middle: mute · right: mixer",
+    "on-click": "~/.config/waybar/scripts/output-menu.py",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol"
   },
 
