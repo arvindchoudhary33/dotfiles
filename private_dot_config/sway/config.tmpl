@@ -54,13 +54,14 @@ exec nm-applet --indicator
 exec blueman-applet
 exec vicinae server
 exec wl-paste --watch cliphist store
-exec_always pkill swaybg; swaybg -i "{{ .chezmoi.homeDir }}/Pictures/Wallapers/starwars_3.jpeg" -m fill
+exec_always pkill swaybg; swaybg -i "{{ .chezmoi.homeDir }}/Pictures/Wallapers/Of_Monsters_and_Men_Firenze.jpeg" -m fill
 
 exec_always pkill -x swayidle; swayidle -w \
     timeout 300 'swaylock -f -c 000000' \
     timeout 420 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"' \
-    before-sleep 'swaylock -f -c 000000'
+    before-sleep 'swaylock -f -c 000000' \
+    lock 'swaylock -f -c 000000'
 
 input type:keyboard {
     xkb_options ctrl:nocaps
@@ -111,8 +112,8 @@ bindsym $mod+Shift+Down  move down
 bindsym $mod+Shift+Up    move up
 bindsym $mod+Shift+Right move right
 
-bindsym $mod+z split h
-bindsym $mod+v split v
+bindsym $mod+z split v
+bindsym $mod+v split h
 bindsym $mod+f fullscreen toggle
 bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
