@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Usage: apply-theme [theme-name]
-# Default theme: rose-pine-moon
+# Default theme: gruvbox-dark
 # Theme files live in ~/.config/theme/<name>.ini
 
-THEME="${1:-rose-pine-moon}"
+THEME="${1:-gruvbox-dark}"
 THEME_DIR="$HOME/.config/theme"
 THEME_FILE="$THEME_DIR/$THEME.ini"
 CURRENT_DIR="$THEME_DIR/.current"

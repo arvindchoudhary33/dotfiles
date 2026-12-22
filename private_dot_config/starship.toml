@@ -11,45 +11,45 @@ $character"""
 # THEME:START
 
 [username]
-style_user = "fg:#c4a7e7 bold"
+style_user = "fg:#fe8019 bold"
 format = "🧸 [$user]($style) "
 show_always = true
 
 [directory]
-style = "fg:#9ccfd8 bold"
+style = "fg:#b8bb26 bold"
 format = "in [$path]($style) "
 truncation_length = 3
 
 [git_branch]
 symbol = " "
-style = "fg:#f6c177"
+style = "fg:#fabd2f"
 format = "on [$symbol$branch]($style) "
 
 [git_status]
-style = "fg:#eb6f92"
+style = "fg:#fb4934"
 
 [nodejs]
 symbol = " "
-style = "fg:#3e8fb0"
+style = "fg:#83a598"
 format = "via [$symbol($version)]($style) "
 
 [time]
 disabled = false
 time_format = "%R"
-style = "fg:#6e6a86"
+style = "fg:#928374"
 format = "at [$time]($style) "
 
 [line_break]
 disabled = false
 
 [character]
-success_symbol = "[» ](bold #9ccfd8)"
-error_symbol = "[» ](bold #eb6f92)"
+success_symbol = "[» ](bold #b8bb26)"
+error_symbol = "[» ](bold #fb4934)"
 
-vimcmd_symbol = "[» ](bold #c4a7e7)"
-vimcmd_replace_one_symbol = "[» ](bold #eb6f92)"
-vimcmd_replace_symbol = "[» ](bold #eb6f92)"
-vimcmd_visual_symbol = "[» ](bold #f6c177)"
+vimcmd_symbol = "[» ](bold #fe8019)"
+vimcmd_replace_one_symbol = "[» ](bold #fb4934)"
+vimcmd_replace_symbol = "[» ](bold #fb4934)"
+vimcmd_visual_symbol = "[» ](bold #fabd2f)"
 
 [os]
 disabled = true
