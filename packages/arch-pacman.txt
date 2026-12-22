@@ -61,7 +61,6 @@ jre25-openjdk
 kanshi
 kde-gtk-config
 kdeconnect
-keepassxc
 kitty
 kvantum
 lazygit
