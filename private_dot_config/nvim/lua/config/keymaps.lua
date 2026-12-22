@@ -49,16 +49,6 @@ vim.keymap.set("n", "<leader>tt", function()
 	elseif vim.startswith(colorscheme, "kanagawa") then
 		require("kanagawa").setup({ transparent = transparency_enabled })
 		vim.cmd.colorscheme(colorscheme)
-	elseif vim.startswith(colorscheme, "rose-pine") then
-		local rp = require("rose-pine")
-		rp.setup(
-			vim.tbl_extend(
-				"force",
-				rp.get_config and rp.get_config() or {},
-				{ disable_background = transparency_enabled }
-			)
-		)
-		vim.cmd.colorscheme(colorscheme)
 	else
 		vim.notify("Transparency toggle not supported for " .. colorscheme, vim.log.levels.WARN)
 	end

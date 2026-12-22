@@ -60,20 +60,6 @@ return {
 		},
 	},
 	{
-		"rose-pine/neovim",
-		name = "rose-pine",
-		lazy = false,
-		priority = 999,
-		config = function()
-			require("rose-pine").setup({
-				variant = "main",
-				styles = {
-					italic = false,
-				},
-			})
-		end,
-	},
-	{
 		"scottmckendry/cyberdream.nvim",
 		lazy = false,
 		priority = 999,
