@@ -25,7 +25,7 @@
 
   "group/right": {
     "orientation": "horizontal",
-    "modules": ["group/tools", "custom/rec", "memory", "network", "bluetooth", "custom/mic", "pulseaudio", "battery"]
+    "modules": ["group/tools", "custom/rec", "custom/bananas", "memory", "network", "bluetooth", "custom/mic", "pulseaudio", "battery"]
   },
 
   "group/tools": {
@@ -179,6 +179,16 @@
     "interval": 2,
     "signal": 12,
     "on-click": "pkill -INT -x wf-recorder"
+  },
+
+  "custom/bananas": {
+    "exec": "~/.local/bin/bb waybar",
+    "return-type": "json",
+    "restart-interval": 10,
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "format": "🍌 {text}",
+    "on-click": "~/.config/waybar/scripts/bananas-menu.py"
   },
 
   "battery": {
